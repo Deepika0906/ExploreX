@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ExploreX - Smart Travel Guide</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#0f172a,#1e3a8a);
+            min-height:100vh;
+        }
+
+        nav{
+            padding:20px 50px;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(10px);
+        }
+
+        .logo{
+            color:white;
+            font-size:35px;
+            font-weight:bold;
+        }
+
+        .hero{
+            text-align:center;
+            color:white;
+            padding:80px 20px;
+        }
+
+        .hero h1{
+            font-size:60px;
+            margin-bottom:15px;
+        }
+
+        .hero p{
+            font-size:22px;
+            margin-bottom:30px;
+        }
+
+        .search-box{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        .search-box input{
+            width:350px;
+            padding:15px;
+            border:none;
+            border-radius:30px 0 0 30px;
+            font-size:16px;
+        }
+
+        .search-box button{
+            padding:15px 25px;
+            border:none;
+            background:#06b6d4;
+            color:white;
+            font-size:16px;
+            border-radius:0 30px 30px 0;
+            cursor:pointer;
+        }
+
+        .search-box button:hover{
+            background:#0891b2;
+        }
+
+        .suggestions{
+            text-align:center;
+            color:white;
+            margin-top:20px;
+        }
+
+        .cards{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:25px;
+            padding:40px;
+        }
+
+        .card{
+            width:320px;
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:20px;
+        }
+
+        .card h2{
+            color:#1e3a8a;
+            margin-bottom:10px;
+        }
+
+        .rating{
+            color:orange;
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+
+        .map-btn{
+            display:inline-block;
+            margin-top:15px;
+            padding:10px 18px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+        }
+
+        .footer{
+            text-align:center;
+            color:white;
+            padding:30px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🌍 ExploreX</div>
+</nav>
+
+<div class="hero">
+
+    <h1>Discover Amazing Places</h1>
+
+    <p>Search Tourist Attractions Across India</p>
+
+    <form method="POST" class="search-box">
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter City (Chennai, Ooty, Madurai, Goa...)"
+            required>
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <div class="suggestions">
+        Try: Chennai, Ooty, Madurai, Goa, Mumbai, Delhi, Jaipur, Hyderabad
+    </div>
+
+</div>
+
+{% if places %}
+
+<div class="cards">
+
+    {% for place in places %}
+
+    <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+
+        <div class="card-content">
+
+            <h2>{{ place[0] }}</h2>
+
+            <div class="rating">
+                ⭐ {{ place[2] }}
+            </div>
+
+            <p>{{ place[1] }}</p>
+
+            <a
+            href="{{ place[3] }}"
+            target="_blank"
+            class="map-btn">
+                View on Map
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+<div class="footer">
+    ExploreX © 2026 | Smart Travel Guide Project
+</div>
+
+</body>
+</html>
